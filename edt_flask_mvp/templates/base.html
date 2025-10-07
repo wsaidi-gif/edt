@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title or "Emploi du Temps UMI" }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <nav>
+    <a class="brand" href="{{ url_for('home') }}">UMI Emplois du Temps</a>
+    <a class="link {% if active=='upload' %}active{% endif %}" href="{{ url_for('upload') }}">Charger</a>
+    <a class="link {% if active=='sessions' %}active{% endif %}" href="{{ url_for('sessions') }}">Séances</a>
+    <a class="link {% if active=='conflicts' %}active{% endif %}" href="{{ url_for('conflicts') }}">Conflits</a>
+    <a class="link {% if active=='export' %}active{% endif %}" href="{{ url_for('export_page') }}">Exporter</a>
+  </nav>
+  <div class="container">
+    {% block content %}{% endblock %}
+  </div>
+  <footer>© UMI – MVP démo. Design simple. </footer>
+</body>
+</html>

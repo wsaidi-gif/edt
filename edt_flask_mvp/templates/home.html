@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h1>Bienvenue 👋</h1>
+  <p class="note">Cette démo lit des fichiers Excel (structure, salles, enseignants, créneaux, séances) depuis le dossier <code>data/</code> ou ceux que vous importez.</p>
+  <div class="grid cols-2">
+    <div class="card">
+      <h2>Étapes</h2>
+      <ol>
+        <li>Ouvrez <b>Charger</b> et importez vos fichiers Excel</li>
+        <li>Consultez <b>Séances</b> pour la liste</li>
+        <li>Vérifiez <b>Conflits</b> (salle / prof / capacité)</li>
+        <li>Allez sur <b>Exporter</b> pour générer le rapport Excel</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h2>État des données</h2>
+      <p>Structure filières : <b>{{ stats.filieres }}</b> filières, <b>{{ stats.semestres }}</b> semestres, <b>{{ stats.groupes }}</b> groupes</p>
+      <p>Salles : <b>{{ stats.salles }}</b></p>
+      <p>Enseignants : <b>{{ stats.enseignants }}</b></p>
+      <p>Créneaux : <b>{{ stats.creneaux }}</b></p>
+      <p>Séances : <b>{{ stats.sessions }}</b></p>
+    </div>
+  </div>
+</div>
+{% endblock %}

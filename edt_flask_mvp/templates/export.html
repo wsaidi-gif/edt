@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h1>Export</h1>
+  <p class="note">Générer un rapport Excel des conflits détectés.</p>
+  <a class="btn" href="{{ url_for('export_conflicts') }}">Exporter → Conflits.xlsx</a>
+</div>
+{% endblock %}

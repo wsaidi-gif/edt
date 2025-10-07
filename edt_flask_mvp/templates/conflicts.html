@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h1>Conflits détectés</h1>
+  {% if conflicts|length == 0 %}
+    <p class="note">Aucun conflit 🎉</p>
+  {% else %}
+  <table>
+    <thead>
+      <tr>
+        <th>Type</th><th>Jour</th><th>Plage</th><th>Détails</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for c in conflicts %}
+      <tr>
+        <td>
+          {% if c.type == 'SALLE' %}<span class="badge err">Salle</span>
+          {% elif c.type == 'PROF' %}<span class="badge err">Prof</span>
+          {% elif c.type == 'CAPACITE' %}<span class="badge warn">Capacité</span>
+          {% endif %}
+        </td>
+        <td>{{ c.jour }}</td>
+        <td>{{ c.heure }}</td>
+        <td>{{ c.details }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% endif %}
+</div>
+{% endblock %}

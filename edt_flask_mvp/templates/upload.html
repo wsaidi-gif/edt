@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h1>Charger / Remplacer les fichiers</h1>
+  <form action="" method="post" enctype="multipart/form-data">
+    <div class="grid cols-2">
+      <div>
+        <label>Structure Filières (xlsx)</label>
+        <input type="file" name="structure">
+      </div>
+      <div>
+        <label>Salles (xlsx)</label>
+        <input type="file" name="salles">
+      </div>
+      <div>
+        <label>Enseignants (xlsx)</label>
+        <input type="file" name="enseignants">
+      </div>
+      <div>
+        <label>Créneaux (xlsx)</label>
+        <input type="file" name="creneaux">
+      </div>
+      <div>
+        <label>Sessions/Cours (xlsx)</label>
+        <input type="file" name="sessions">
+      </div>
+    </div>
+    <br>
+    <button class="btn" type="submit">Importer</button>
+  </form>
+  <p class="note">Les fichiers importés seront copiés dans le dossier <code>data/</code> et utilisés par l'application.</p>
+</div>
+{% endblock %}

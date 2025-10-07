@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h1>Séances</h1>
+  <table>
+    <thead>
+      <tr>
+        <th>Filière</th><th>Semestre</th><th>Groupe</th><th>Eff.</th><th>Module</th><th>Enseignant</th><th>Jour</th><th>Début</th><th>Durée</th><th>Salle</th><th>Note</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for s in sessions %}
+      <tr>
+        <td>{{ s.FiliereCode }}</td><td>{{ s.Semestre }}</td><td>{{ s.Groupe }}</td><td>{{ s.Effectif }}</td>
+        <td>{{ s.Module }}</td><td>{{ s.Enseignant }}</td><td>{{ s.Jour }}</td><td>{{ s['Heure début'] }}</td>
+        <td>{{ s['Durée (minutes)'] }}</td><td>{{ s.Salle }}</td>
+        <td>
+          {% if s._flag == 'ok' %}<span class="badge ok">OK</span>
+          {% elif s._flag == 'cap' %}<span class="badge warn">Capacité</span>
+          {% else %}<span class="badge err">Conflit</span>{% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
